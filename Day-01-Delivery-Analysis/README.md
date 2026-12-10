@@ -1,50 +1,45 @@
-# Day 1 · Delivery Delay Audit
+# Day 1 · Late Deliveries
 
-**Stakeholder (simulated):** Marcos Silva, Head of Logistics
+**In one line:** late deliveries were a real problem in Q1 2018, but already falling, and the delay sits with the carrier, not the seller.
 
-**His question:** Is the late-delivery crisis real, and are the carriers to blame?
+## 1. The question
 
-## Short answer
+**Marcos Silva, Head of Logistics (simulated):** "Review scores are falling, delay complaints are at a record high, and Commercial blames the carriers. I need numbers I can defend at the board."
 
-1. **The crisis was real, but it is already easing.** 12.88% of delivered orders bought in Q1 2018 arrived late. In Q2 that fell to 4.17%, and delivery got about 5 days faster.
-2. **Reviews moved with the delays.** A late order scored 2.01 stars on average in Q1, against 4.22 for an on-time order.
-3. **The delay sits with the carrier, not the seller.** In Q1, late orders spent 30.80 days with the carrier, against 9.50 days for on-time orders. Seller handling added only 1.55 days. Q2 shows the same pattern.
-4. **Three states still need attention:** Bahia, Pará and Ceará are still above 12% late in Q2.
+Is the crisis real, is it getting worse, and is it the carriers' fault?
 
-Full deck: [Day1_Delivery_Audit_Deck.pdf](./Day1_Delivery_Audit_Deck.pdf)
+## 2. What I did
 
-## How it was measured
+1. Measured late orders and promised vs actual delivery days, Q1 vs Q2 (Steps 1a, 1b).
+2. Split each order's time into **seller days** (approved → handed to carrier) and **carrier days** (handed to carrier → delivered) (Steps 2a, 2b).
+3. Compared review stars for late and on-time orders, overall, by state and by month (Steps 3, 4, 7, 8).
+4. Checked that cancelled orders and review timing don't change the picture (Steps 5a, 5b, 6).
+
+## 3. What I found
+
+1. **Real, but easing.** Late orders fell from 12.88% (Q1) to 4.17% (Q2). The promise stayed about 25 days, while actual delivery fell from 15.67 to 10.69 days.
+2. **A late order costs about 2 stars.** Q1: 2.01 late, 4.22 on time.
+3. **The time is lost with the carrier.** Late orders: 30.80 carrier days, on-time: 9.50. The seller added only 1.55 extra days.
+4. **Three states still lag.** Bahia (14.88%), Pará (14.38%) and Ceará (12.92%) were still above 12% late in Q2.
+
+## 4. What the company should do
+
+Don't change every carrier contract; review carriers only in Bahia, Pará and Ceará, and watch their late rate fall toward 4.17%.
+
+## How I kept the numbers right
 
 | Rule | Why |
 |---|---|
-| Late = `DATE(delivered) > DATE(estimated)` | The estimated date is stored at midnight, so comparing full timestamps would flag same-day deliveries as late. |
-| One review per order (`v_one_review`) | Some orders have more than one review; without this, joins count those orders twice. |
-| 321 orders excluded from timing analysis | Their carrier pickup date is earlier than their approval date, which is impossible. |
-| Same denominator for every rate | So Q1 vs Q2 and state vs state percentages are comparable. |
-
-**Seller days** = order approved → handed to carrier.
-
-**Carrier days** = handed to carrier → delivered to customer.
-
-## Data traps caught
-
-Three issues in the raw data would have changed the answer if left alone:
-
-- **Timestamps vs dates.** The estimated delivery date is stored at midnight. Comparing full timestamps flags orders delivered on the due date as late, which would have shown 14.58% late in Q1 instead of 12.88%, and 5.09% in Q2 instead of 4.17%.
-- **Duplicate reviews.** The reviews table has 99,224 rows but only 98,673 distinct orders. Joining it directly counts some orders twice, so reviews are reduced to one row per order first.
-- **Impossible dates.** 321 orders show a carrier pickup before the order was approved. They are left out of the timing analysis.
+| Late = `DATE(delivered) > DATE(estimated)` | The promised date is stored at midnight; timestamps would mark same-day deliveries late. |
+| One review per order (`v_one_review`) | Some orders have two review rows. |
 
 ## Limits
 
-- The data has no carrier names, so the analysis shows that the carrier leg is slow, not which carrier.
-- Distance is not separated from carrier quality; longer routes may explain part of the gap.
-- Orders without a review are left out of score and state analysis.
-- The analysis covers January to June 2018, so "recovering" rests on one quarter of improvement.
+- No carrier names or distance: the carrier leg is slow, but not which carrier or why.
+- "Easing" rests on one quarter.
 
 ## Files
 
-    Day-01-Delivery-Analysis/
-    ├── README.md
-    ├── 01_delivery_crisis_investigation.sql   # all queries, in order (Step 0 to Step 8)
-    ├── Day1_Delivery_Audit_Deck.pdf           # 13-slide deck for Marcos
-    └── outputs/                               # 11 result CSVs, one per step
+- `01_delivery_crisis_investigation.sql`: all queries (Step 0 to Step 8)
+- [`Day1_Delivery_Audit_Deck.pdf`](./Day1_Delivery_Audit_Deck.pdf): deck
+- `outputs/`: 11 result CSVs
