@@ -26,9 +26,7 @@ So I had to answer: is the delivery crisis real, is it getting worse, and is it 
 
 ## 4. What the company should do
 
-1. **Don't change all carrier contracts.** The late rate already fell to 4.17%.
-2. **Review carriers in Bahia, Pará and Ceará.** Success = their late rate moving toward 4.17%.
-3. **Track the monthly late rate next to review scores.** Both peaked in March and April (17.07% late, 19.54% one-star) and were back down by May.
+Don't change every carrier contract; review carriers only in Bahia, Pará and Ceará, and watch their late rate fall toward 4.17%.
 
 ## How I kept the numbers right
 

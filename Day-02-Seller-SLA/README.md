@@ -25,29 +25,21 @@ So I had to answer: how often do sellers miss their deadline, does it reach the 
 
 ## 4. What the company should do
 
-1. **Review the 12 sellers one by one,** then agree an action with each. Success = their late deliveries in Q3, against 95 in Q2.
-2. **Don't penalize the 96 sellers with too little history;** check them again after Q3.
-3. **Look at the carriers too:** they cause 3 times more late deliveries.
-
-If the 12 fix their dispatch, seller-caused late deliveries fall from 220 to as few as 125 a quarter, with about 38 fewer 1-star reviews (95 × the gap between 48% and 8% one-star). Both are upper estimates.
+No blanket penalty. Review the 12 named sellers one by one, and judge it by their late deliveries in Q3 against 95 in Q2.
 
 ## How I kept the numbers right
 
 | Rule | Why |
 |---|---|
 | Counted per item | Each item has its own seller and its own deadline (`shipping_limit_date`). |
-| Breach = handed to carrier after `shipping_limit_date` | The deadline has a time of day, so the full timestamp is compared. |
 | Late = `DATE(delivered) > DATE(estimated)` | Same as Day 1. Using timestamps first gave 1.17% instead of 0.97%; the mismatch with Day 1 caught it. |
 | Rank by late customers, not breaches | Seller `7c67e1` had the most breaches (66) but 9 late customers; `06a2c3` had 49 breaches and 27. |
 | At least 20 items per seller; breach limit 10% | 10% is close to the Q1 average. At 15%, chronic sellers fall from 25 to 15, but their late customers only from 75 to 68. |
-| "Exited" is its own group | 14 sellers almost stopped selling in Q2. They didn't improve; they left. |
-| Impossible dates kept | 715 items (1.55%) were handed over before approval. Removing them moves the breach rate by 0.2 points at most. |
 
 ## Limits
 
 - Reviews belong to orders but are counted per item, so big orders weigh more.
 - High-breach sellers get lower ratings (3.94 against 4.19), but that is a link, not proof of cause.
-- The 20-item, 10% and 3-customer limits are judgment calls.
 
 ## Files
 

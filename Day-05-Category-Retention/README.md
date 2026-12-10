@@ -24,10 +24,7 @@ So I had to answer: are these categories really high-ticket, and do their buyers
 
 ## 4. What the company should do
 
-1. **Don't commit R$ 2M here.** Over the 3,687 customers who started with these categories, that is R$ 542 each.
-2. **Run a small test where buyers already return.** Give home appliances and fashion bags buyers an offer, and keep a similar group without one. Success = the gap in repeat rate between the two groups.
-3. **Fix Office Furniture first.** Find the sellers and products behind the on-time 1-star reviews, as in Day 2.
-4. **For Electronics, test cheaper shipping,** such as a free-shipping threshold.
+Hold the R$ 2M. Test a small offer on home appliances buyers, with a similar group that gets no offer, and compare their repeat rates.
 
 ## How I kept the numbers right
 

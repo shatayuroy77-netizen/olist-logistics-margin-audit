@@ -26,9 +26,7 @@ So I had to answer: is freight growing too fast, who pays it, and where is it he
 
 ## 4. What the company should do
 
-1. **Get carrier invoices first.** The data has no carrier cost, so only invoices can show whether Olist loses money on delivery.
-2. **Recruit sellers in the Northeast, starting with Bahia.** Success = Bahia's local share and freight per R$ 100, against 0.46% and R$ 20.95 in H1.
-3. **Then negotiate the busiest routes.** São Paulo to Rio and to Minas Gerais carry 22% of interstate freight (7,415 items in H1); each R$ 1 cut per item is worth about R$ 7.4K a half-year.
+Get carrier invoices before calling it a cash problem, and recruit sellers in the Northeast, starting with Bahia.
 
 ## How I kept the numbers right
 

@@ -26,9 +26,7 @@ So I had to answer: is Boleto really slow, does it lose orders, do customers com
 
 ## 4. What the company should do
 
-1. **Don't put all of the R$ 2M into new customers.** Move part of it to getting first-time buyers to order again. Success = the repeat rate, about 3% today.
-2. **Don't sell faster Boleto as a retention fix.** Repeat buying is the same either way.
-3. **Ask Marketing what one new customer costs.** A one-time buyer pays R$ 160.76 including freight, and that is revenue, not profit.
+Move part of the R$ 2M from winning new customers to bringing first-time buyers back, and ask Marketing what one new customer costs.
 
 ## How I kept the numbers right
 
