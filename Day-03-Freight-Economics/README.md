@@ -17,9 +17,8 @@
 
 1. **Freight is not outpacing sales.** Q1 to Q2: sales +3.8%, freight +1.4%. Per R$ 100 of goods, R$ 17.02 fell to R$ 16.62. The R$ 466K is right (Q2: R$ 466,475), but stable.
 2. **Customers pay the freight.** In 99.76% of 40,273 orders, the customer paid exactly price plus freight.
-3. **Interstate items pay more.** They are about 60-65% of items and about 75% of freight. Q2: R$ 18.92 per R$ 100 interstate, R$ 12.28 local.
-4. **Fees above the price are a complaint problem, not a cash problem.** 1,769 items (90% interstate), R$ 43K of freight, 4.7% of the total.
-5. **The Northeast pays most because it has no local sellers.** São Paulo buys 77% locally and pays R$ 13.68 per R$ 100. Bahia bought 7 of 1,510 items locally; Northeast states pay R$ 21 to R$ 28.
+3. **Fees above the price are a complaint problem, not a cash problem.** 1,769 items, R$ 43K, only 4.7% of all freight.
+4. **Buying from another state costs more, and the Northeast has to.** Q2: R$ 18.92 per R$ 100 interstate, R$ 12.28 local. Bahia bought only 7 of 1,510 items locally; Northeast states pay R$ 21 to R$ 28.
 
 ## 4. What the company should do
 
@@ -29,16 +28,13 @@ Get carrier invoices before calling it a cash problem, and recruit sellers in th
 
 | Rule | Why |
 |---|---|
-| Per item (Step 8 per order) | Each item has its own seller state; payments belong to orders. |
 | Freight per R$ 100 of goods | Interstate average freight rose 11%, but per R$ 100 barely moved (18.69 to 18.92): pricier items, not higher rates. |
-| Totalled per order before joining | Items and payments have several rows per order. |
 | No "margin" claim | `freight_value` is what the customer is charged, not Olist's cost; Step 8 proves who pays. |
 
 ## Limits
 
-- No carrier cost and no lost sales in the data.
+- No carrier cost in the data, so Olist's own profit on freight can't be measured.
 - Routes are state to state, not distance, so distance and missing sellers are mixed.
-- Two quarters only.
 
 ## Files
 

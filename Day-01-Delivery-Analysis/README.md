@@ -32,8 +32,6 @@ Don't change every carrier contract; review carriers only in Bahia, Pará and Ce
 |---|---|
 | Late = `DATE(delivered) > DATE(estimated)` | The promised date is stored at midnight; timestamps would mark same-day deliveries late. |
 | One review per order (`v_one_review`) | Some orders have two review rows. |
-| 321 orders left out of seller and carrier days | Handed to the carrier before approval, which is impossible. |
-| Quarters by purchase date, delivered orders only | Same base for every rate. |
 
 ## Limits
 

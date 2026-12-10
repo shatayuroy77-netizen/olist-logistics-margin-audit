@@ -28,10 +28,8 @@ Hold the R$ 2M. Test a small offer on home appliances buyers, with a similar gro
 | Rule | Why |
 |---|---|
 | Sales, reviews, freight: Jan-Jun 2018, delivered only | Same base as the other days (46,219 items, as in Day 3). |
-| Repeat buying: full history, per `customer_unique_id` | Same as Day 4; the overall rate matches (3.00%). |
 | Customer's category = first order's priciest item | "Came back" = any second order. |
 | One review per order; 1-star rate on on-time orders only | No double counting, and late delivery is taken out as a reason. |
-| At least 100 items, reviews or customers | Small groups jump around. |
 
 ## Limits
 

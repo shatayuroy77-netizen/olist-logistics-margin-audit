@@ -29,14 +29,10 @@ Move part of the R$ 2M from winning new customers to bringing first-time buyers 
 |---|---|
 | Steps 1-3: Jan-Jun 2018, per order. Steps 4-6: full history, per customer | Six months is too short to see who comes back. |
 | Customers by `customer_unique_id` | `customer_id` is new for every order. |
-| One row per order and payment type before joining | An order can have several payment rows. |
-| Lost = cancelled or unavailable | Orders still in transit are not lost. |
-| First payment = method with the most money in the first order | Some orders mix card and voucher. |
 
 ## Limits
 
 - No acquisition cost in the data, so "wasted money" can't be measured.
-- Unpaid Boletos are probably not in the data.
 - Step 6 shows Boleto doesn't explain repeat buying, not why customers leave.
 
 ## Files

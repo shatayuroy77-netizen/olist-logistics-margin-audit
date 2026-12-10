@@ -29,13 +29,10 @@ No blanket penalty. Review the 12 named sellers one by one, and judge it by thei
 | Rule | Why |
 |---|---|
 | Counted per item | Each item has its own seller and deadline. |
-| Late = `DATE(delivered) > DATE(estimated)` | Same as Day 1, so the numbers agree. |
 | Rank by late customers, not breaches | Seller `7c67e1` had the most breaches (66) but 9 late customers. |
-| At least 20 items; breach limit 10% | At 15%, chronic sellers fall from 25 to 15, but their late customers only from 75 to 68. |
 
 ## Limits
 
-- Reviews belong to orders but are counted per item, so big orders weigh more.
 - High-breach sellers get lower ratings (3.94 vs 4.19): a link, not proof of cause.
 
 ## Files
