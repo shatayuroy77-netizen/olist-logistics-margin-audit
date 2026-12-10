@@ -24,6 +24,8 @@
 
 Get carrier invoices before calling it a cash problem, and recruit sellers in the Northeast, starting with Bahia.
 
+**One trap I caught:** I first treated freight as Olist's cost, but it is what the customer pays, so I added a step to prove who pays.
+
 ## How I kept the numbers right
 
 | Rule | Why |

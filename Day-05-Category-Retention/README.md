@@ -23,6 +23,8 @@
 
 Hold the R$ 2M. Test a small offer on home appliances buyers, with a similar group that gets no offer, and compare their repeat rates.
 
+**One trap I caught:** an order with several items counted its review several times, so I kept one review per order before joining.
+
 ## How I kept the numbers right
 
 | Rule | Why |
