@@ -1,65 +1,55 @@
-## Day 5 · Category Value & Repeat Buying
+# Day 5 · Where to Spend a Retention Budget
 
-**Stakeholder (simulated):** Marcelo Gomes, Head of Growth
+**In one line:** don't spend R$ 2M on Electronics and Office Furniture; their buyers come back less than average. Test a small offer where buyers already return.
 
-**His question:** The R$ 2M retention budget is planned for Electronics and Office Furniture because of their high GMV ticket size. Can we greenlight the spend before Monday's board meeting?
+## 1. The question
 
-### Short answer
+**Marcelo Gomes, Head of Growth (simulated):** "We plan to put our R$ 2M retention budget into Electronics and Office Furniture, because of their high ticket size. Can you run quick numbers and greenlight the spend?"
 
-1. **Not on this evidence.** Neither category is a strong retention bet: their buyers come back less often than the average customer.
-2. **Electronics is not high-ticket.** An Electronics item sold for R$ 50.88 on average in H1 2018, against R$ 119.25 for all items. Office Furniture was slightly above average (R$ 158.68). The truly expensive category is computers (R$ 816.40), a separate category in Olist.
-3. **Together they are a small part of sales.** Office Furniture is 2.19% of H1 GMV and Electronics 1.45%, 3.64% combined.
-4. **Their buyers rarely come back.** Across all categories, 3.00% of customers place a second order (the same figure as Day 4). Customers whose first order was Office Furniture come back 2.04% of the time, Electronics 1.71%, computers 0.57%. Home appliances buyers come back 8.61%, fashion bags 5.61%.
-5. **Each category has its own problem.** Office Furniture gets a 1-star review on 15.94% of orders that arrived on time, about twice the average of 7.29%, which points to the product or seller, not delivery. Electronics reviews are fine (5.79%), but its freight is the heaviest of any category: R$ 32.70 per R$ 100 of goods against R$ 16.81 overall, because cheap items still pay a full delivery charge.
+So I had to answer: are these categories really high-ticket, and do their buyers come back?
 
-Full deck: `Day5_Category_Retention_Deck.pdf`
+## 2. What I did
 
-### Recommendation
+1. Measured average item price and share of sales for every category (Step 1).
+2. Grouped customers by the category of their first order and measured how many ordered again, then repeated it for customers who had six months to return (Steps 2, 2b).
+3. Measured the 1-star rate on orders that arrived on time, and freight per R$ 100 of goods, by category (Steps 3, 4).
+4. Put the two categories, two strong ones and the overall average side by side in one scorecard (Step 5).
 
-1. **Do not commit R$ 2M to Electronics and Office Furniture.** Spread over the 3,687 customers who started with them, it would be about R$ 542 per customer, for buyers whose average item costs R$ 51 to R$ 159 and who come back about 2 times in 100.
-2. **Run a small pilot where customers already return.** Home appliances (8.61% come back) and fashion bags (5.61%, and only 3.34% 1-star reviews) are the strongest candidates. Send offers to part of their buyers and keep a similar group without offers. Success measure: the repeat rate of the offer group against the other group. Release more budget only if the gap is real.
-3. **Fix Office Furniture before spending on it.** Find which sellers and products drive the 1-star reviews on on-time orders, using the Day 2 seller method. Success measure: on-time 1-star rate down toward the 7.29% average.
-4. **For Electronics, look at freight, not retention.** Freight is a third of the item price. A free-shipping threshold or bundled shipping could be tested. Success measure: freight per R$ 100 and repeat rate for Electronics buyers.
+## 3. What I found
 
-### How it was measured
+1. **Electronics is not high-ticket.** R$ 50.88 per item in H1 2018, against R$ 119.25 for all items. Office Furniture: R$ 158.68. Together they are 3.64% of sales (ranks 14 and 20).
+2. **Their buyers rarely return.** Overall, 3.00% of customers order again. Office Furniture starters: 2.04%. Electronics: 1.71%. Home appliances: 8.61%. Fashion bags: 5.61%.
+3. **The gap holds with more time.** With six months to return: Electronics 2.79%, Office Furniture 2.71%, average 3.98%, home appliances 9.09%.
+4. **Each has its own problem.** Office Furniture gets 1 star on 15.94% of on-time orders, twice the 7.29% average: a product or seller problem. Electronics pays R$ 32.70 freight per R$ 100, twice the R$ 16.81 average: cheap items still pay a full delivery charge.
+
+## 4. What the company should do
+
+1. **Don't commit R$ 2M here.** Over the 3,687 customers who started with these categories, that is R$ 542 each.
+2. **Run a small test where buyers already return.** Give home appliances and fashion bags buyers an offer, and keep a similar group without one. Success = the gap in repeat rate between the two groups.
+3. **Fix Office Furniture first.** Find the sellers and products behind the on-time 1-star reviews, as in Day 2.
+4. **For Electronics, test cheaper shipping,** such as a free-shipping threshold.
+
+## How I kept the numbers right
 
 | Rule | Why |
 |---|---|
-| Steps 1, 3, 4: Jan-Jun 2018, delivered orders only | Same period as Days 1-4. Step 1 totals 46,219 items, the same as Day 3. |
-| Step 2: full history, per customer | Few people buy twice within six months. Same rule as Day 4, and the overall repeat rate matches Day 4 (3.00%). |
-| Customers by `customer_unique_id` | A new `customer_id` is created for every order. Same as Day 4. |
-| Step 2b: only customers whose first order was before March 2018 | The data ends in late August 2018, so each of them had at least six months to come back. |
-| A customer's category = category of their first order | Groups customers by how they started. A first order with mixed categories takes the category of its priciest item. |
-| "Came back" = any second delivered order | Retention means returning to Olist, whatever they buy. Coming back for the same category can only be lower, so the rates for Electronics and Office Furniture are an upper limit. |
-| Average price = total GMV ÷ total items | Not an average of category averages, which would let small expensive categories pull it up. |
-| 1-star rate on on-time orders only | Removes late delivery as a reason for a bad review. Late = `DATE(delivered) > DATE(estimated)`, same as Day 1. |
-| One review per order (`v_one_review`), duplicate rows removed before the join | A three-chair order has three item rows but one review. |
-| Freight per R$ 100 of goods | Same measure as Day 3. Average freight alone rises with pricier items. |
-| At least 100 items, reviews or customers per category | Rates on a handful of orders jump around. |
+| Sales, reviews, freight: Jan-Jun 2018, delivered only | Same base as the other days (46,219 items, as in Day 3). The first draft used 2016-2018. |
+| Repeat buying: full history, per `customer_unique_id` | Same as Day 4; the overall rate matches (3.00%). |
+| Customer's category = first order's priciest item | Groups customers by how they started. "Came back" = any second order. |
+| Average price = total sales ÷ total items | Not an average of averages. |
+| One review per order before joining | The first draft counted a review once per item: 267 one-star of 1,133 is 23.6%, but its rate column said 17.60%. |
+| 1-star rate on on-time orders only | Takes late delivery out as a reason. |
+| At least 100 items, reviews or customers | Small groups jump around. |
 
-### Data traps caught
+## Limits
 
-- **The first draft used the whole 2016-2018 history.** Numbers would not have matched Days 1-4 side by side. All sales, review and freight steps were limited to Jan-Jun 2018.
-- **Reviews were counted more than once.** The first draft joined reviews at item level, so an order with three items counted its review three times. The table did not agree with itself: Office Furniture showed 267 one-star reviews out of 1,133, which is 23.6%, but the rate column said 17.60%. Removing duplicate order rows before the join fixed it.
-- **The first repeat measure gave credit to the wrong category.** It counted every order of a repeat customer, so a buyer who started with Electronics and came back for bedding counted as an Electronics repeat order. It was replaced by a per-customer measure that counts one thing: did a customer who started with category X order again.
-- **Shared reviews were checked, not assumed.** A review belongs to an order, so an order with two categories counts in both. This happens in 322 of 40,273 orders (0.80%), too few to move the rates.
-- **A Pareto/ABC split was dropped.** It showed revenue concentration but did not answer the question. The two categories' rank (14th and 20th by GMV) is enough.
+- No margin, cost or marketing data: sales are not profit.
+- Past repeat rates don't show how buyers react to an offer; the test is how to find out.
+- 322 of 40,273 orders (0.80%) have two categories and share one review.
+- Computers (R$ 816.40 per item) had only 52 items, so its figures are a hint.
 
-### Limits
+## Files
 
-- There is no margin, cost or marketing spend in the data. GMV is not profit, so the analysis can say the evidence for the spend is weak, not that it would lose money.
-- Repeat rates show past behaviour without offers. They do not show how customers would respond to a coupon; the pilot is how to find out.
-- Customers who first bought near the end of the data had less time to come back. Step 2b keeps only those with at least six months: every rate rises, but Electronics (2.79%) and Office Furniture (2.71%) still sit below the average (3.98%), and home appliances stays on top (9.09%). The average here is derived from the Step 2b output (2,165 of 54,350 customers).
-- A review covers the whole order, so in a mixed order it cannot be split between items.
-- Computers had only 52 items in H1 2018, below the 100-item rule, so its review and freight figures appear only in the scorecard and are a hint, not a finding.
-- Categories are Olist's own labels. "Electronics" in the brief may mean computers; both are shown.
-
-### Files
-
-```
-Day-05-Category-Retention/
-├── README.md
-├── 05_category_value_and_repeat_buying.sql   # all queries, in order (Step 0 to Step 5, with 2b)
-├── Day5_Category_Retention_Deck.pdf          # 10-slide deck for Marcelo
-└── outputs/                                  # 7 result CSVs (d05_01 to d05_05, with 02b, 03a and 03b)
-```
+- `05_category_value_and_repeat_buying.sql`: all queries in order (Step 0 to Step 5, with 2b)
+- [`Day5_Category_Retention_Deck.pdf`](./Day5_Category_Retention_Deck.pdf): 10-slide deck
+- `outputs/`: 7 result CSVs (d05_01 to d05_05, with 02b, 03a and 03b)
