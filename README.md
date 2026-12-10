@@ -8,13 +8,15 @@ Five managers each made a claim about an online marketplace, and I tested each o
 
 ## Five claims, five answers
 
-| Day | The claim (who asked) | What I found | What I recommended |
-|---|---|---|---|
-| [1](Day-01-Delivery-Analysis/) | "Late deliveries are a crisis, and the carriers are to blame." (Head of Logistics) | Real in Q1 (12.88% late), already 4.17% in Q2. Late orders lose their time with the carrier. | Review carriers only in the 3 states still above 12% late. |
-| [2](Day-02-Seller-SLA/) | "Penalize all 3,000 sellers for late dispatch." (Head of Vendor Operations) | Only 0.97% of items reached the customer late because of the seller. 12 sellers caused 43% of those. | Act on 12 named sellers, not 3,000. |
-| [3](Day-03-Freight-Economics/) | "We are losing cash on interstate freight." (CFO) | Customers paid the freight in 99.76% of orders. Northeast buyers pay the most, with almost no local sellers. | Get carrier invoices, then recruit Northeast sellers. |
-| [4](Day-04-Payment-Retention/) | "Slow Boleto and one-time buyers waste our acquisition money." (Head of Growth & FinTech) | Boleto waits 33 hours and 97% buy once, but Boleto and card buyers return at the same 2.99%. | Move part of the budget to repeat buying; ask for acquisition cost. |
-| [5](Day-05-Category-Retention/) | "Spend R$ 2M on Electronics and Office Furniture, the high-ticket categories." (Head of Growth) | Electronics is low-ticket (R$ 50.88 vs R$ 119.25), and both categories' buyers return less than average. | Hold the R$ 2M; run a small test where buyers already return. |
+| Day | The claim (who asked) | What I found |
+|---|---|---|
+| [1](Day-01-Delivery-Analysis/) | "Late deliveries are a crisis, and the carriers are to blame." (Head of Logistics) | Real in Q1 (12.88% late), already 4.17% in Q2. Late orders lose their time with the carrier. |
+| [2](Day-02-Seller-SLA/) | "Penalize all 3,000 sellers for late dispatch." (Head of Vendor Operations) | Only 0.97% of items reached the customer late because of the seller. 12 sellers caused 43% of those. |
+| [3](Day-03-Freight-Economics/) | "We are losing cash on interstate freight." (CFO) | Customers paid the freight in 99.76% of orders. Northeast buyers pay the most, with almost no local sellers. |
+| [4](Day-04-Payment-Retention/) | "Slow Boleto and one-time buyers waste our acquisition money." (Head of Growth & FinTech) | Boleto waits 33 hours and 97% buy once, but Boleto and card buyers return at the same 2.99%. |
+| [5](Day-05-Category-Retention/) | "Spend R$ 2M on Electronics and Office Furniture, the high-ticket categories." (Head of Growth) | Electronics is low-ticket (R$ 50.88 vs R$ 119.25), and both categories' buyers return less than average. |
+
+**The one lesson:** in all five cases the claim was partly right, but the planned action aimed at the wrong place. Measuring where a problem really sits, before spending money on it, changed every decision.
 
 Each day's README follows the same order: **the question → what I did → what I found → what the company should do**, then the rules, limits and files.
 
