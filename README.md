@@ -22,20 +22,18 @@ Each day's README follows the same order: **the question → what I did → what
 
 ## Rules used on every day
 
-- **Late** = delivered date after the promised date, comparing dates only. The promised date is stored at midnight, so comparing full timestamps would count same-day deliveries as late.
-- **One row = one thing.** Seller and route questions count items, because each item has its own seller. Payment and review questions count orders.
-- **Total first, then join.** `order_items`, `order_payments` and `order_reviews` have several rows per order. Each is reduced to one row per order before joining, or the join counts orders twice.
-- **Customers** are counted by `customer_unique_id`. Olist gives a new `customer_id` to every order.
-- **Fair comparisons.** Freight is compared per R$ 100 of goods, not as an average, because pricier items pay more freight. Overall averages are total ÷ total.
-- **Minimum size.** Rankings need at least 20 items (sellers, routes) or 100 (categories), so a handful of orders cannot top a list.
-- **No claims without a column.** The data has no carrier cost, margin or marketing spend, so no number here is a profit or a loss.
+- **Late** = delivered date after the promised date, comparing dates only (the promise is stored at midnight).
+- **Count the right thing.** Seller and route questions count items; payment and review questions count orders.
+- **Total first, then join.** Items, payments and reviews have several rows per order, so each is cut to one row per order before joining.
+- **Customers** are counted by `customer_unique_id`, because `customer_id` is new for every order.
+- **Fair comparisons.** Freight per R$ 100 of goods; averages as total ÷ total; at least 20 items (sellers, routes) or 100 (categories) to be ranked.
+- **No claims without a column.** No carrier cost, margin or marketing spend in the data, so no number here is a profit or a loss.
 
 ## How it was built
 
-- **Loading:** `scripts/data_ingestion.py` reads the 9 CSV files with pandas and writes them to MySQL in batches of 10,000 rows. Date columns are converted to DATETIME in Step 0 of Day 1.
-- **Indexes:** pandas stored the id columns as TEXT with no keys, so four-table joins ran out of memory. Day 3, Step 0 adds indexes on the join columns (Olist ids are 32 characters, so `order_id(32)`). Run it once before Days 3 to 5.
-- **Views:** `v_one_review` (one review per order), `v_seller_quarters` (each seller's Q1 and Q2 totals) and `v_clean_delivered_items` (delivered items with English category names). They keep a rule in one place.
-- **Temporary tables:** Days 4 and 5 find each customer's first order with `ROW_NUMBER()` in an indexed temporary table, so the query finishes in seconds.
+- **Loading:** `scripts/data_ingestion.py` loads the 9 CSV files into MySQL with pandas.
+- **Indexes:** Day 3, Step 0 indexes the join columns (`order_id(32)`), because four-table joins ran out of memory without them. Run it once before Days 3 to 5.
+- **Views and temporary tables:** `v_one_review`, `v_seller_quarters` and `v_clean_delivered_items` keep each rule in one place; Days 4 and 5 find each customer's first order with `ROW_NUMBER()` in an indexed temporary table.
 
 **SQL used:** CASE WHEN, DATEDIFF, TIMESTAMPDIFF, CTEs, views, temporary tables, indexes, window functions (DENSE_RANK, ROW_NUMBER, SUM OVER, COUNT OVER), WITH ROLLUP.
 
