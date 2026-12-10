@@ -34,7 +34,7 @@ Hold the R$ 2M. Test a small offer on home appliances buyers, with a similar gro
 | Repeat buying: full history, per `customer_unique_id` | Same as Day 4; the overall rate matches (3.00%). |
 | Customer's category = first order's priciest item | Groups customers by how they started. "Came back" = any second order. |
 | Average price = total sales ÷ total items | Not an average of averages. |
-| One review per order before joining | The first draft counted a review once per item: 267 one-star of 1,133 is 23.6%, but its rate column said 17.60%. |
+| One review per order before joining | An order with several items has one review; counting it once per item would distort the one-star rate. |
 | 1-star rate on on-time orders only | Takes late delivery out as a reason. |
 | At least 100 items, reviews or customers | Small groups jump around. |
 

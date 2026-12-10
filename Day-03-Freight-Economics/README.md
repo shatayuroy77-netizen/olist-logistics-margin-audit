@@ -19,7 +19,7 @@ So I had to answer: is freight growing too fast, who pays it, and where is it he
 ## 3. What I found
 
 1. **Freight is not outpacing sales.** Q1 to Q2: sales +3.8%, freight +1.4%. Freight per R$ 100 of goods fell from R$ 17.02 to R$ 16.62. The R$ 466K is correct (Q2: R$ 466,475), but stable.
-2. **Customers pay the freight.** In 99.76% of 40,273 orders the customer paid exactly price plus freight. The other 96 paid more, never less.
+2. **Customers pay the freight.** In 99.76% of 40,273 orders the customer paid exactly price plus freight. The other 96 did not match exactly.
 3. **Interstate items pay more.** About 60-65% of items cross a state border and carry about 75% of all freight. Q2: R$ 18.92 per R$ 100 interstate, R$ 12.28 local.
 4. **Fees above the price are a complaint problem, not a cash problem.** 1,769 items had freight ≥ price; 90% were interstate. Their freight was R$ 43K, 4.7% of all freight.
 5. **The Northeast pays most because it has no local sellers.** São Paulo buys 77% of items locally and pays R$ 13.68 per R$ 100. Bahia bought 7 of 1,510 items locally; Northeast states pay R$ 21 to R$ 28.
@@ -42,7 +42,6 @@ Get carrier invoices before calling it a cash problem, and recruit sellers in th
 
 - No carrier cost and no lost sales in the data.
 - Routes are state to state, not distance. The Northeast is also far from São Paulo, so the two effects are mixed.
-- 368 items (0.8%) had zero freight, likely free-shipping offers.
 - Two quarters only: a direction, not a long trend.
 
 ## Files

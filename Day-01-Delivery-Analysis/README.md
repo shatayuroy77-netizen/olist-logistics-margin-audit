@@ -32,8 +32,8 @@ Don't change every carrier contract; review carriers only in Bahia, Pará and Ce
 
 | Rule | Why |
 |---|---|
-| Late = `DATE(delivered) > DATE(estimated)` | The promised date is stored at midnight. Full timestamps would have shown 14.58% late in Q1, not 12.88%. |
-| One review per order (view `v_one_review`) | 99,224 review rows cover only 98,673 orders. |
+| Late = `DATE(delivered) > DATE(estimated)` | The promised date is stored at midnight, so comparing full timestamps would count same-day deliveries as late. |
+| One review per order (view `v_one_review`) | Some orders have more than one review row; counting all rows would count those orders twice. |
 | 321 orders left out of seller and carrier days | They were handed to the carrier before they were approved, which is impossible. |
 | Quarters by purchase date, delivered orders only | Same base for every rate. Cancelled orders lower the score by only 0.06 stars. |
 

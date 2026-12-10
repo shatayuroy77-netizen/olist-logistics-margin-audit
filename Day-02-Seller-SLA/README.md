@@ -32,7 +32,7 @@ No blanket penalty. Review the 12 named sellers one by one, and judge it by thei
 | Rule | Why |
 |---|---|
 | Counted per item | Each item has its own seller and its own deadline (`shipping_limit_date`). |
-| Late = `DATE(delivered) > DATE(estimated)` | Same as Day 1. Using timestamps first gave 1.17% instead of 0.97%; the mismatch with Day 1 caught it. |
+| Late = `DATE(delivered) > DATE(estimated)` | Same as Day 1, so the two days' numbers agree. |
 | Rank by late customers, not breaches | Seller `7c67e1` had the most breaches (66) but 9 late customers; `06a2c3` had 49 breaches and 27. |
 | At least 20 items per seller; breach limit 10% | 10% is close to the Q1 average. At 15%, chronic sellers fall from 25 to 15, but their late customers only from 75 to 68. |
 

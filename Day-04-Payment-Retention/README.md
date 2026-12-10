@@ -34,7 +34,7 @@ Move part of the R$ 2M from winning new customers to bringing first-time buyers 
 |---|---|
 | Steps 1-3: Jan-Jun 2018, per order. Steps 4-6: full history, per customer | Six months is too short to see who comes back. |
 | Customers by `customer_unique_id` | `customer_id` is new for every order. |
-| One row per order and payment type before joining | Counting payment rows gave R$ 65.70 per voucher order; per order it is R$ 98.19. |
+| One row per order and payment type before joining | An order can have several payment rows; averaging rows instead of orders would understate the amount per order. |
 | Lost = cancelled or unavailable | The first version also counted orders still being shipped. |
 | First payment = method with the most money in the first order | Some orders mix card and voucher. |
 | Indexes and two indexed temporary tables | Step 6 never finished without them; now it runs in seconds. |
