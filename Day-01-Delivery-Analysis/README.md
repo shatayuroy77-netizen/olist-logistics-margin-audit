@@ -26,6 +26,8 @@ Is the crisis real, is it getting worse, and is it the carriers' fault?
 
 Don't change every carrier contract; review carriers only in Bahia, Pará and Ceará, and watch their late rate fall toward 4.17%.
 
+**One trap I caught:** the promised date is stored at midnight, so comparing full timestamps marked same-day deliveries as late. I compared dates only.
+
 ## How I kept the numbers right
 
 | Rule | Why |

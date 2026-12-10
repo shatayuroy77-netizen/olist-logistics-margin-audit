@@ -24,6 +24,8 @@
 
 No blanket penalty. Review the 12 named sellers one by one, and judge it by their late deliveries in Q3 against 95 in Q2.
 
+**One trap I caught:** ranking sellers by number of breaches blamed the wrong sellers, so I ranked them by how many customers actually got their order late.
+
 ## How I kept the numbers right
 
 | Rule | Why |

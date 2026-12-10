@@ -23,6 +23,8 @@
 
 Move part of the R$ 2M from winning new customers to bringing first-time buyers back, and ask Marketing what one new customer costs.
 
+**One trap I caught:** I first counted payment rows, but one order can have several voucher rows, so I counted orders instead.
+
 ## How I kept the numbers right
 
 | Rule | Why |
